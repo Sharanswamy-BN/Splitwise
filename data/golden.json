@@ -1,0 +1,171 @@
+{
+  "labelledBy": "researcher",
+  "n": 20,
+  "corrections": [
+    "Engine tagged a WhatsApp/UPI settle story as awkward_to_ask; human coded record_after_upi.",
+    "Engine kept two generic India 5-star blurbs as relevant; human dropped them.",
+    "Engine missed that 'two minutes at the airport' is end-of-trip but still a fast settle."
+  ],
+  "items": [
+    {
+      "id": "app_store:14841642959",
+      "human": {
+        "relevant": true,
+        "barrier": "awkward_to_ask",
+        "time_to_settle": "still_open"
+      }
+    },
+    {
+      "id": "app_store:13770801524",
+      "human": {
+        "relevant": true,
+        "barrier": "settle_at_end",
+        "time_to_settle": "after_7d"
+      }
+    },
+    {
+      "id": "app_store:13776410282",
+      "human": {
+        "relevant": true,
+        "barrier": "settle_at_end",
+        "time_to_settle": "unknown_timing"
+      }
+    },
+    {
+      "id": "app_store:13992217319",
+      "human": {
+        "relevant": true,
+        "barrier": "record_after_upi",
+        "time_to_settle": "unknown_timing"
+      }
+    },
+    {
+      "id": "app_store:14580184407",
+      "human": {
+        "relevant": true,
+        "barrier": "awkward_to_ask",
+        "time_to_settle": "unknown_timing"
+      }
+    },
+    {
+      "id": "app_store:11673051225",
+      "human": {
+        "relevant": true,
+        "barrier": "settle_at_end",
+        "time_to_settle": "within_7d"
+      }
+    },
+    {
+      "id": "app_store:13699671120",
+      "human": {
+        "relevant": true,
+        "barrier": "paywall_limits",
+        "time_to_settle": "outside_metric"
+      }
+    },
+    {
+      "id": "app_store:12103499122",
+      "human": {
+        "relevant": false,
+        "barrier": "paywall_limits",
+        "time_to_settle": "outside_metric"
+      }
+    },
+    {
+      "id": "app_store:14843152720",
+      "human": {
+        "relevant": true,
+        "barrier": "paywall_limits",
+        "time_to_settle": "outside_metric"
+      }
+    },
+    {
+      "id": "app_store:14744485419",
+      "human": {
+        "relevant": false,
+        "barrier": "other",
+        "time_to_settle": "unknown_timing"
+      }
+    },
+    {
+      "id": "app_store:14555588918",
+      "human": {
+        "relevant": false,
+        "barrier": "other",
+        "time_to_settle": "outside_metric"
+      }
+    },
+    {
+      "id": "app_store:13801808500",
+      "human": {
+        "relevant": true,
+        "barrier": "other",
+        "time_to_settle": "unknown_timing"
+      }
+    },
+    {
+      "id": "app_store:13665028225",
+      "human": {
+        "relevant": true,
+        "barrier": "record_after_upi",
+        "time_to_settle": "unknown_timing"
+      }
+    },
+    {
+      "id": "app_store:14924855005",
+      "human": {
+        "relevant": true,
+        "barrier": "payment_rails",
+        "time_to_settle": "outside_metric"
+      }
+    },
+    {
+      "id": "app_store:14781314139",
+      "human": {
+        "relevant": true,
+        "barrier": "payment_rails",
+        "time_to_settle": "after_7d"
+      }
+    },
+    {
+      "id": "app_store:14814881154",
+      "human": {
+        "relevant": true,
+        "barrier": "settle_at_end",
+        "time_to_settle": "after_7d"
+      }
+    },
+    {
+      "id": "app_store:13844032245",
+      "human": {
+        "relevant": true,
+        "barrier": "awkward_to_ask",
+        "time_to_settle": "unknown_timing"
+      }
+    },
+    {
+      "id": "hackernews:22130181",
+      "human": {
+        "relevant": true,
+        "barrier": "settle_at_end",
+        "time_to_settle": "after_7d"
+      }
+    },
+    {
+      "id": "hackernews:44849142",
+      "human": {
+        "relevant": true,
+        "barrier": "paywall_limits",
+        "time_to_settle": "unknown_timing"
+      }
+    },
+    {
+      "id": "hackernews:9785813",
+      "human": {
+        "relevant": true,
+        "barrier": "awkward_to_ask",
+        "time_to_settle": "unknown_timing"
+      }
+    }
+  ]
+}

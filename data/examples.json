@@ -1,0 +1,39 @@
+{
+  "samplePosts": [
+    {
+      "id": "ex1",
+      "label": "Awkward to ask",
+      "text": "We used Splitwise after a Goa trip. Everyone can see the balances but I still have to WhatsApp people for weeks. It feels awkward to remind friends they owe me for dinners I already paid."
+    },
+    {
+      "id": "ex2",
+      "label": "Settle at end of trip",
+      "text": "Went on a group vacation with four friends. We added every dinner and cab as we went. At the end of the trip we settled in one go. Nobody paid during the week itself."
+    },
+    {
+      "id": "ex3",
+      "label": "UPI paid, ledger open",
+      "text": "My flatmate paid me on PhonePe the same night but nobody marked it settled in Splitwise. The red balance stayed open for a month even though the money had moved."
+    }
+  ],
+  "savedLabel": {
+    "relevant": true,
+    "india_signal": true,
+    "speaker_role": "payer",
+    "group_type": "trip",
+    "settle_status": "open",
+    "time_to_settle": "still_open",
+    "channel": "upi",
+    "barrier": "awkward_to_ask",
+    "workaround": "whatsapp chase",
+    "valence": "complaint",
+    "confidence": 0.86,
+    "rationale": "Author paid for the group, balances are visible, and chasing friends on WhatsApp feels awkward so the expense stays open.",
+    "needs_review": false
+  },
+  "savedAsk": {
+    "answer": "The strongest 7-day signal in this corpus is not ‘people forget UPI’. It is that many groups treat Splitwise as a trip ledger and only square up at the end, while a smaller set of payers say asking is awkward even when the number is on screen. Paywall complaints are loud and mostly outside the metric (the expense often never gets added).",
+    "cite_ids": ["saved"],
+    "uncertain": false
+  }
+}

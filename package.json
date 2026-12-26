@@ -1,0 +1,26 @@
+{
+  "name": "splitwise-discovery-engine",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "collect": "node scripts/collect.mjs",
+    "collect:india": "node scripts/collect-india.mjs",
+    "code": "node scripts/code.mjs"
+  },
+  "dependencies": {
+    "google-play-scraper": "^10.1.4",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "youtubei.js": "^18.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.8.2"
+  }
+}
