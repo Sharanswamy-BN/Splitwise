@@ -25,18 +25,19 @@ function codeText(text, extras = {}) {
     );
 
   const settleStory =
-    /settle|owing|owes|owed|reimburse|who owes|paid me|pay me|still unpaid|outstanding|mark as paid|venmo|upi|gpay|phonepe|paytm|split (bills|expenses|the bill)|roommates?|flatmates?|group trip|group vacation|travel(l)?ing with|end of (the )?trip|hisaab|hisab|udhaar|udhar/.test(
+    /settle|owing|owes|owed|reimburse|who owes|paid me|pay me|still unpaid|outstanding|mark as paid|venmo|upi|gpay|phonepe|paytm|split (bills|expenses|the bill|cost)|splitwise|tricount|roommates?|flatmates?|housemates?|group (trip|expenses|bills)|group vacation|travel(l)?ing with|end of (the )?trip|hisaab|hisab|udhaar|udhar|shared expenses|with friends/.test(
       t
     );
 
   const genericPraise =
-    wordCount < 24 &&
+    wordCount < 16 &&
     /great app|love this|easy to use|best app|so easy|highly recommend/.test(t) &&
-    !/settle|owe|end of/.test(t);
+    !settleStory;
 
   let relevant =
     wordCount >= 8 &&
-    /\b(i|we|my|our|me|i've|i'm)\b/.test(t) &&
+    (/\b(i|we|my|our|me|i've|i'm)\b/.test(t) ||
+      /friends|group|roommates?|flatmates?/.test(t)) &&
     settleStory &&
     !offTopic &&
     !genericPraise;

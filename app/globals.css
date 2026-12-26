@@ -22,8 +22,36 @@ body {
   line-height: 1.5;
 }
 
+html { scroll-behavior: smooth; }
 a { color: var(--teal); }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 80px; }
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 20px 0 8px;
+  font-size: 14px;
+}
+.toc a { text-decoration: none; font-weight: 600; }
+.rule {
+  background: var(--card);
+  border-left: 4px solid var(--teal);
+  padding: 12px 16px;
+  margin: 10px 0;
+}
+.label-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.steps { counter-reset: step; }
+.steps .card h3::before {
+  counter-increment: step;
+  content: counter(step) " · ";
+  color: var(--teal);
+}
+.opp-table { font-size: 13px; overflow-x: auto; }
 .kicker {
   letter-spacing: 0.12em;
   text-transform: uppercase;

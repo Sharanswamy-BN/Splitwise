@@ -1,30 +1,30 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import examples from "@/data/examples.json";
+import type { CodebookLabel } from "@/lib/codebook";
 
-type Label = Record<string, unknown>;
+const FIELDS: { key: keyof CodebookLabel; label: string }[] = [
+  { key: "relevant", label: "Relevant settle story" },
+  { key: "india_signal", label: "India / UPI signal" },
+  { key: "group_type", label: "Group type" },
+  { key: "speaker_role", label: "Who is speaking" },
+  { key: "channel", label: "How they pay" },
+  { key: "time_to_settle", label: "Time to settle" },
+  { key: "barrier", label: "Primary barrier" },
+  { key: "valence", label: "Valence" },
+];
 
 export function LivePanel() {
   const samples = examples.samplePosts;
   const [text, setText] = useState(samples[0].text);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<{
-    label?: Label;
+    label?: CodebookLabel;
     model?: string;
     fallback?: boolean;
     note?: string;
   } | null>(null);
-  const [q, setQ] = useState(
-    "Why do shared expenses stay open even when everyone can see the balance?"
-  );
-  const [ask, setAsk] = useState<Record<string, unknown> | null>(null);
-  const [askLoading, setAskLoading] = useState(false);
-
-  const pretty = useMemo(
-    () => (result?.label ? JSON.stringify(result.label, null, 2) : ""),
-    [result]
-  );
 
   async function labelPost() {
     setLoading(true);
@@ -41,78 +41,67 @@ export function LivePanel() {
     }
   }
 
-  async function askEvidence() {
-    setAskLoading(true);
-    setAsk(null);
-    try {
-      const res = await fetch("/api/ask", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q }),
-      });
-      setAsk(await res.json());
-    } finally {
-      setAskLoading(false);
-    }
-  }
+  const label = result?.label;
 
   return (
-    <div className="grid grid-2">
-      <div className="card">
-        <h3>Label a public post</h3>
-        <p className="small">
-          Same codebook as the corpus. Nothing you paste is stored. English, 8+
-          words.
-        </p>
-        <div className="chips">
-          {samples.map((s) => (
-            <button
-              key={s.id}
-              className="chip"
-              type="button"
-              onClick={() => setText(s.text)}
-            >
-              {s.label}
-            </button>
+    <div className="card">
+      <h3>Try it: label a post</h3>
+      <p className="small">
+        An example is filled in. Click <strong>Label this post</strong>, pick
+        another example, or paste any public review about splitting expenses
+        (English, 8+ words). Same codebook as the study.{" "}
+        <strong>Nothing you paste is stored.</strong>
+      </p>
+      <div className="chips">
+        {samples.map((s) => (
+          <button
+            key={s.id}
+            className={"chip" + (text === s.text ? " on" : "")}
+            type="button"
+            onClick={() => {
+              setText(s.text);
+              setResult(null);
+            }}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+      <textarea value={text} onChange={(e) => setText(e.target.value)} />
+      <p>
+        <button type="button" onClick={labelPost} disabled={loading}>
+          {loading ? "Labelling…" : "Label this post"}
+        </button>
+        <span className="small" style={{ marginLeft: 10 }}>
+          Usually takes 10–15 seconds
+        </span>
+      </p>
+      {result?.note && <p className="notice">{result.note}</p>}
+      {label && (
+        <div className="label-grid">
+          {FIELDS.map((f) => (
+            <div key={String(f.key)}>
+              <div className="small">{f.label}</div>
+              <div>
+                <strong>{String(label[f.key] ?? "—")}</strong>
+              </div>
+            </div>
           ))}
+          <div style={{ gridColumn: "1 / -1" }}>
+            <div className="small">Rationale</div>
+            <p style={{ margin: "4px 0 0" }}>
+              {label.rationale || "No extra rationale returned."}
+            </p>
+            {label.needs_review || (label.confidence ?? 1) < 0.6 ? (
+              <p className="notice">Needs human review (confidence below 0.6).</p>
+            ) : null}
+            <p className="small">
+              Model: {result.model}
+              {result.fallback ? " · saved example" : ""}
+            </p>
+          </div>
         </div>
-        <textarea value={text} onChange={(e) => setText(e.target.value)} />
-        <p>
-          <button type="button" onClick={labelPost} disabled={loading}>
-            {loading ? "Labelling…" : "Label this post"}
-          </button>
-        </p>
-        {result?.note && <p className="notice">{result.note}</p>}
-        {result?.model && (
-          <p className="small">
-            Model: {String(result.model)}
-            {result.fallback ? " (fallback)" : ""}
-          </p>
-        )}
-        {pretty && <pre className="json">{pretty}</pre>}
-      </div>
-      <div className="card">
-        <h3>Question the evidence</h3>
-        <p className="small">
-          Answers must cite posts already in the frozen corpus. If Groq is down,
-          a saved example is shown.
-        </p>
-        <textarea value={q} onChange={(e) => setQ(e.target.value)} />
-        <p>
-          <button type="button" onClick={askEvidence} disabled={askLoading}>
-            {askLoading ? "Searching…" : "Ask"}
-          </button>
-        </p>
-        {ask && (
-          <>
-            {Boolean(ask.note) && <p className="notice">{String(ask.note)}</p>}
-            <p>{String(ask.answer || ask.error || "")}</p>
-            {Array.isArray(ask.cite_ids) && (
-              <p className="small">Cites: {(ask.cite_ids as string[]).join(", ")}</p>
-            )}
-          </>
-        )}
-      </div>
+      )}
     </div>
   );
 }
